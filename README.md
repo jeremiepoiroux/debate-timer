@@ -4,12 +4,12 @@ Track speaking time per participant in live discussions. Manage multiple session
 
 ## Features
 
-- **Session management** — create, save and reload named debate sessions from a home screen
+- **Session management** — create, **Save**, reopen and delete named sessions from a home screen of cards (same pattern as Slide Timer); starting a session also saves it
 - **Speaking time tracker** — tap a participant card to start/stop tracking their speaking time
 - **Balance warnings** — visual indicators when a speaker has talked too much (⬆ A lot) or too little (⬇ Little) relative to the group average
 - **Max speaking time** — optional per-session cap; shows a red ⏱ Max badge when a speaker exceeds it
 - **Moderator role** — mark any participant as moderator (excluded from balance warnings)
-- **Segments** — split the session into named phases with individual countdowns
+- **Segments** — build the session as an ordered sequence of named segments, each with its own countdown. The total duration is the sum of the segments and the session starts directly in segment 1. Segments can be added, removed and reordered (▲▼), and each is either a talk segment (speaker tracking) or a ☕ break (tracking paused, speakers greyed out). Without segments the session is a single timed discussion
 - **Teleprompter** — write structured notes in Markdown (`## Section title` + bullets); navigate section by section
 - **Pause & resume** — step back to setup without losing accumulated times
 - **Results** — per-speaker time breakdown with percentage bars, saved to local storage

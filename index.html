@@ -104,6 +104,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .field textarea { resize: none; line-height: 1.5; }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+.field input:disabled { background: var(--surf2); color: var(--muted); }
 
 /* ── Home screen ───────────────────────────────────────────────────────── */
 .home-hero { padding: 28px 0 20px; }
@@ -130,19 +131,22 @@ button { font-family: inherit; cursor: pointer; }
 .setup-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .section-hd { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 10px; }
 .section-lbl { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
-.btn-add { padding: 6px 14px; background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: 22px; font-size: .82rem; color: var(--accent); cursor: pointer; -webkit-tap-highlight-color: transparent; font-family: inherit; font-weight: 600; }
+.btn-add { white-space: nowrap; padding: 6px 12px; background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: 22px; font-size: .82rem; color: var(--accent); cursor: pointer; -webkit-tap-highlight-color: transparent; font-family: inherit; font-weight: 600; }
 .part-row, .seg-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .part-row input, .seg-row input { flex: 1; background: var(--surf); border: 1.5px solid var(--border); border-radius: var(--radius-s); padding: 12px 13px; font-size: .95rem; color: var(--text); -webkit-appearance: none; font-family: inherit; min-width: 0; transition: border-color .15s; }
 .part-row input:focus, .seg-row input:focus { outline: none; border-color: var(--accent); }
-.seg-dur { flex: 0 0 68px !important; text-align: right; }
+.seg-dur { flex: 0 0 64px !important; text-align: right; }
+.seg-move { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+.seg-move button { width: 26px; height: 17px; padding: 0; background: var(--surf2); border: 1px solid var(--border); border-radius: 5px; color: var(--muted); font-size: .55rem; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; font-family: inherit; }
+.seg-move button:active { background: var(--border); }
+.btn-seg-type { width: 34px; height: 34px; flex-shrink: 0; background: var(--surf2); border: 1px solid var(--border); border-radius: 8px; font-size: .9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; font-family: inherit; }
+.seg-row[data-type="break"] .btn-seg-type { background: var(--warn-bg); border-color: var(--warn); }
 .color-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
 .btn-rm { width: 34px; height: 34px; flex-shrink: 0; background: var(--surf2); border: 1px solid var(--border); border-radius: 50%; color: var(--muted); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; font-family: inherit; }
 .btn-mod-toggle { width: 34px; height: 34px; flex-shrink: 0; background: var(--surf2); border: 1px solid var(--border); border-radius: 8px; font-size: .85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; opacity: .4; transition: opacity .2s, background .2s, border-color .2s; font-family: inherit; }
 .btn-mod-toggle.active { background: var(--purple-bg); border-color: var(--purple-border); opacity: 1; }
 .pub-toggle { width: 100%; padding: 13px; background: var(--surf2); border: 1.5px solid var(--border); border-radius: var(--radius); font-size: .92rem; color: var(--muted); cursor: pointer; text-align: center; font-weight: 500; -webkit-tap-highlight-color: transparent; transition: background .2s, color .2s, border-color .2s; font-family: inherit; }
 .pub-toggle.active { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
-.dur-info { background: var(--surf); border: 1px solid var(--border); border-radius: var(--radius-s); padding: 11px 14px; font-size: .85rem; color: var(--muted); margin: 10px 0; display: flex; justify-content: space-between; }
-.dur-info b { color: var(--text); font-variant-numeric: tabular-nums; }
 .setup-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .field-hint { font-size: .72rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
 
@@ -159,7 +163,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ── Phase bar ─────────────────────────────────────────────────────────── */
 .phase-box { display: flex; align-items: center; gap: 10px; background: var(--surf); border: 1px solid var(--border); border-radius: var(--radius-s); padding: 9px 13px; margin-bottom: 8px; box-shadow: var(--shadow); }
-.phase-lbl { font-size: .75rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.phase-lbl { font-size: .75rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; max-width: 50%; overflow: hidden; text-overflow: ellipsis; }
 .phase-track { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
 .bar-fill { height: 100%; border-radius: 2px; transition: width .4s linear, background .3s; background: var(--accent); }
 .countdown { font-size: 1.4rem; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; transition: color .3s; }
@@ -205,7 +209,8 @@ button { font-family: inherit; cursor: pointer; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
 
 /* ── Speaker grid ──────────────────────────────────────────────────────── */
-.spk-area { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.spk-area { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; transition: opacity .2s; }
+.spk-area.on-break { opacity: .35; pointer-events: none; }
 .spk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 4px; }
 .spk-card {
   background: var(--surf); border: 2px solid var(--border); border-radius: var(--radius);
@@ -274,7 +279,7 @@ button { font-family: inherit; cursor: pointer; }
     <span class="topbar-sep">·</span>
     <span class="topbar-crumb" id="setup-crumb">New session</span>
     <div class="spacer"></div>
-    <button class="tb-btn primary" onclick="startDiscussion()" id="tb-start-btn">Start →</button>
+    <button class="tb-btn primary" onclick="saveConfig()" id="setup-save-btn">Save</button>
   </div>
   <div class="page-body">
   <div class="wrap">
@@ -286,6 +291,7 @@ button { font-family: inherit; cursor: pointer; }
     <div class="field">
       <label>Total duration (minutes)</label>
       <input id="disc-duration" type="number" value="45" min="1" max="480" inputmode="numeric">
+      <div class="field-hint" id="total-hint" style="display:none">Sum of the segments below.</div>
     </div>
     <div class="field">
       <label>Max speaking time per speaker (min, optional)</label>
@@ -300,14 +306,14 @@ button { font-family: inherit; cursor: pointer; }
     <button class="pub-toggle" id="pub-toggle" onclick="togglePublic()">+ Include audience</button>
 
     <div class="section-hd">
-      <span class="section-lbl">Segments (optional)</span>
-      <button class="btn-add" onclick="addSegment()">+ Add</button>
+      <span class="section-lbl">Segments</span>
+      <div class="btn-row" style="flex-wrap:nowrap">
+        <button class="btn-add" onclick="addSegment('', 10)">+ Segment</button>
+        <button class="btn-add" onclick="addSegment('Break', 5, 'break')">☕ Break</button>
+      </div>
     </div>
+    <div class="field-hint" style="margin:-4px 0 10px">With segments, the session runs through them in order and the total duration is their sum. Use ▲▼ to reorder, 💬/☕ to switch between a talk segment and a break.</div>
     <div id="segs-list"></div>
-    <div class="dur-info" id="dur-info" style="display:none">
-      <span id="dur-info-lbl">Discussion</span>
-      <b id="dur-info-val"></b>
-    </div>
 
     <div class="field">
       <label>Notes / Teleprompter (optional)</label>
@@ -340,7 +346,7 @@ button { font-family: inherit; cursor: pointer; }
   </div>
 
   <div class="phase-box">
-    <div class="phase-lbl" id="phase-lbl">Discussion</div>
+    <div class="phase-lbl" id="phase-lbl"></div>
     <div class="phase-track"><div class="bar-fill" id="phase-fill" style="width:0%"></div></div>
     <div class="countdown" id="phase-cd">45:00</div>
   </div>
@@ -360,7 +366,7 @@ button { font-family: inherit; cursor: pointer; }
 
   <button class="nobody-btn idle" id="nobody-btn" onclick="setNobody()">⏸ Nobody speaking</button>
 
-  <div class="spk-area">
+  <div class="spk-area" id="spk-area">
     <div class="spk-grid" id="spk-grid"></div>
     <div class="spk-section-lbl" id="pub-lbl" style="display:none">Audience</div>
     <div id="pub-container"></div>
@@ -430,7 +436,7 @@ const sess = {
   name: '', notes: '',
   participants: [],
   segments: [],
-  totalSec: 0, discussionSec: 0,
+  totalSec: 0,
   maxSpeakSec: 0,
   phaseIdx: 0,
   activeSpeaker: -1,
@@ -513,16 +519,20 @@ function renderHome() {
 
     const b1 = mk('span', 'badge'); b1.textContent = speakerCount + ' speaker' + (speakerCount !== 1 ? 's' : '');
     const b2 = mk('span', 'badge'); b2.textContent = Math.round(entry.totalMin) + ' min';
-    const b3 = entry.results
-      ? mk('span', 'badge badge-ok')
-      : (entry._paused ? mk('span', 'badge badge-warn') : null);
-    if (b3) b3.textContent = entry.results ? '✓ Saved' : '⏸ Paused';
+    const segCount = (entry.config?.segments || []).length;
 
     const dateSpan = mk('span'); dateSpan.textContent = entry.savedAt ? fmtDate(entry.savedAt) : '';
     dateSpan.style.color = 'var(--faint)';
 
     meta.append(b1, b2);
-    if (b3) meta.appendChild(b3);
+    if (segCount) {
+      const b3 = mk('span', 'badge'); b3.textContent = segCount + ' segment' + (segCount !== 1 ? 's' : '');
+      meta.appendChild(b3);
+    }
+    if (entry.results) {
+      const b4 = mk('span', 'badge badge-ok'); b4.textContent = '✓ Results';
+      meta.appendChild(b4);
+    }
     meta.appendChild(dateSpan);
 
     // speaker dots
@@ -540,7 +550,7 @@ function renderHome() {
 
     const footer = mk('div', 'proj-card-footer');
     const openBtn = mk('button', 'btn primary');
-    openBtn.textContent = entry.results ? '↺ Reuse' : (entry._paused ? '▶ Resume' : 'Open');
+    openBtn.textContent = entry.results ? '↺ Reuse' : 'Open';
     openBtn.addEventListener('click', e => { e.stopPropagation(); loadConfig(entry); });
 
     if (entry.results) {
@@ -571,7 +581,7 @@ function renderHome() {
 
 // ── New session ───────────────────────────────────────────────────────────
 function newSession() {
-  sess.configId = null;
+  sess.configId = String(Date.now());
   sess.isPaused = false;
   document.getElementById('disc-name').value     = '';
   document.getElementById('disc-duration').value = '45';
@@ -590,8 +600,8 @@ function newSession() {
 }
 
 function loadConfig(entry) {
+  sess.isPaused = sess.isPaused && sess.configId === entry.id;
   sess.configId = entry.id;
-  sess.isPaused = !!entry._paused;
   document.getElementById('disc-name').value     = entry.name;
   document.getElementById('disc-duration').value = entry.totalMin;
   document.getElementById('disc-notes').value    = entry.config?.notes || '';
@@ -609,7 +619,7 @@ function loadConfig(entry) {
   pt.classList.toggle('active', hasPub);
 
   const sl = document.getElementById('segs-list'); sl.replaceChildren();
-  (entry.config?.segments || []).forEach(s => addSegment(s.name, s.durationMin));
+  (entry.config?.segments || []).forEach(s => addSegment(s.name, s.durationMin, s.type));
   updateDurInfo();
   updateSetupButtons();
   document.getElementById('setup-crumb').textContent = entry.name || 'Session';
@@ -637,17 +647,35 @@ function addParticipant(name = '', color = '', isModerator = false) {
   row.append(dot, inp, modBtn, rm); list.appendChild(row);
 }
 
-function addSegment(name = '', durationMin = '') {
+function addSegment(name = '', durationMin = '', type = 'talk') {
   const list = document.getElementById('segs-list');
-  const row  = mk('div', 'seg-row');
-  const ni   = mk('input'); ni.type = 'text'; ni.placeholder = 'e.g. Closing remarks, Open floor';
-  ni.value = name; ni.autocomplete = 'off'; ni.addEventListener('input', updateDurInfo);
-  const di   = mk('input'); di.type = 'number'; di.placeholder = 'min'; di.min = '1'; di.max = '120';
-  di.value = durationMin; di.inputMode = 'numeric'; di.className = 'seg-dur';
+  const row  = mk('div', 'seg-row'); row.dataset.type = type === 'break' ? 'break' : 'talk';
+
+  const mv = mk('div', 'seg-move');
+  const up = mk('button'); up.textContent = '▲'; up.title = 'Move up';
+  const dn = mk('button'); dn.textContent = '▼'; dn.title = 'Move down';
+  up.addEventListener('click', () => { const prev = row.previousElementSibling; if (prev) list.insertBefore(row, prev); });
+  dn.addEventListener('click', () => { const next = row.nextElementSibling; if (next) list.insertBefore(next, row); });
+  mv.append(up, dn);
+
+  const ni = mk('input', 'seg-name'); ni.type = 'text'; ni.value = name; ni.autocomplete = 'off';
+  const tp = mk('button', 'btn-seg-type');
+  const paintType = () => {
+    const isBreak = row.dataset.type === 'break';
+    tp.textContent = isBreak ? '☕' : '💬';
+    tp.title = isBreak ? 'Break (no speaker tracking) — tap for talk' : 'Talk (speaker tracking) — tap for break';
+    ni.placeholder = isBreak ? 'e.g. Coffee break' : 'e.g. Opening, Open floor';
+  };
+  tp.addEventListener('click', () => { row.dataset.type = row.dataset.type === 'break' ? 'talk' : 'break'; paintType(); });
+  paintType();
+
+  const di = mk('input', 'seg-dur'); di.type = 'number'; di.placeholder = 'min'; di.min = '0.5'; di.step = 'any';
+  di.value = durationMin; di.inputMode = 'decimal';
   di.addEventListener('input', updateDurInfo);
-  const rm   = mk('button', 'btn-rm'); rm.textContent = '×';
+  const rm = mk('button', 'btn-rm'); rm.textContent = '×';
   rm.addEventListener('click', () => { row.remove(); updateDurInfo(); });
-  row.append(ni, di, rm); list.appendChild(row); updateDurInfo();
+
+  row.append(mv, tp, ni, di, rm); list.appendChild(row); updateDurInfo();
 }
 
 function togglePublic() {
@@ -658,35 +686,78 @@ function togglePublic() {
 }
 
 function updateDurInfo() {
-  const total   = parseFloat(document.getElementById('disc-duration').value) || 45;
-  const segRows = document.getElementById('segs-list').querySelectorAll('.seg-row');
+  const totalEl = document.getElementById('disc-duration');
   let segSum = 0;
-  segRows.forEach(r => { segSum += parseFloat(r.querySelector('.seg-dur').value) || 0; });
-  const disc = Math.max(0, total - segSum);
-  const el   = document.getElementById('dur-info');
-  if (segSum > 0) {
-    el.style.display = 'flex';
-    document.getElementById('dur-info-lbl').textContent =
-      'Discussion (' + fmtT(total * 60) + ' − ' + fmtT(segSum * 60) + ')';
-    const v = document.getElementById('dur-info-val');
-    v.textContent = fmtT(disc * 60);
-    v.style.color = disc <= 0 ? 'var(--err)' : 'var(--text)';
-  } else {
-    el.style.display = 'none';
-  }
+  document.querySelectorAll('#segs-list .seg-dur').forEach(i => { segSum += parseFloat(i.value) || 0; });
+  const hasSegs = segSum > 0;
+  totalEl.disabled = hasSegs;
+  document.getElementById('total-hint').style.display = hasSegs ? '' : 'none';
+  if (hasSegs) totalEl.value = Math.round(segSum * 100) / 100;
 }
 
 function updateSetupButtons() {
-  const resumeBtn = document.getElementById('btn-resume');
-  const startBtn  = document.getElementById('btn-start');
-  resumeBtn.style.display = sess.isPaused ? '' : 'none';
-  if (sess.isPaused) {
-    startBtn.textContent = '↺ New session';
-    startBtn.className   = 'btn btn-ghost';
-  } else {
-    startBtn.textContent = 'Start →';
-    startBtn.className   = 'btn btn-primary';
+  const startBtn = document.getElementById('btn-start');
+  document.getElementById('btn-resume').style.display = sess.isPaused ? '' : 'none';
+  startBtn.textContent = sess.isPaused ? '↺ New session' : 'Start →';
+  startBtn.className   = 'btn full ' + (sess.isPaused ? 'ghost' : 'primary');
+}
+
+function readSetup() {
+  const participants = [];
+  document.querySelectorAll('#parts-list .part-row').forEach((row, i) => {
+    const name  = row.querySelector('input').value.trim() || ('Speaker ' + (i + 1));
+    const isMod = row.querySelector('.btn-mod-toggle').classList.contains('active');
+    const color = isMod ? MOD_COLOR : (row.querySelector('.color-dot').dataset.color || SPEAKER_PAL[i % SPEAKER_PAL.length]);
+    participants.push({ name, color, role: isMod ? 'moderator' : 'speaker' });
+  });
+  if (includePublic) participants.push({ name: 'Audience', color: PUB_COLOR, role: 'public' });
+
+  const segments = [];
+  document.querySelectorAll('#segs-list .seg-row').forEach(row => {
+    const dur = parseFloat(row.querySelector('.seg-dur').value) || 0;
+    if (dur <= 0) return;
+    const type = row.dataset.type;
+    const name = row.querySelector('.seg-name').value.trim() || (type === 'break' ? 'Break' : 'Segment');
+    segments.push({ name, type, durationSec: Math.round(dur * 60) });
+  });
+
+  const totalSec = segments.length
+    ? segments.reduce((a, s) => a + s.durationSec, 0)
+    : Math.round((parseFloat(document.getElementById('disc-duration').value) || 45) * 60);
+  const maxMin = parseFloat(document.getElementById('max-speak').value) || 0;
+
+  return {
+    name: document.getElementById('disc-name').value.trim() || 'Untitled',
+    notes: document.getElementById('disc-notes').value.trim(),
+    participants, segments, totalSec,
+    maxSpeakSec: maxMin > 0 ? Math.round(maxMin * 60) : 0,
+  };
+}
+
+function saveConfig(silent) {
+  const s = readSetup();
+  _lib = lsLoad();
+  const prev = _lib.find(e => e.id === sess.configId);
+  const entry = {
+    ...prev,
+    id: sess.configId, name: s.name, savedAt: new Date().toISOString(),
+    totalMin: s.totalSec / 60,
+    config: {
+      participants: s.participants,
+      segments:     s.segments.map(g => ({ name: g.name, durationMin: g.durationSec / 60, type: g.type })),
+      notes: s.notes, maxSpeakMin: s.maxSpeakSec / 60,
+    },
+  };
+  const idx = _lib.findIndex(e => e.id === entry.id);
+  if (idx >= 0) _lib[idx] = entry; else _lib.unshift(entry);
+  lsSave(_lib);
+  document.getElementById('setup-crumb').textContent = s.name;
+  if (silent !== true) {
+    const btn = document.getElementById('setup-save-btn');
+    const t = btn.textContent; btn.textContent = '✓ Saved'; btn.disabled = true;
+    setTimeout(() => { btn.textContent = t; btn.disabled = false; }, 1400);
   }
+  return s;
 }
 
 // ── Teleprompter ──────────────────────────────────────────────────────────
@@ -759,35 +830,14 @@ function promptPrev() { if (sess.notesIdx > 0)                             { ses
 
 // ── Start / Resume / Pause ────────────────────────────────────────────────
 function startDiscussion() {
-  const participants = [];
-  document.getElementById('parts-list').querySelectorAll('.part-row').forEach((row, i) => {
-    const name  = row.querySelector('input').value.trim() || ('Speaker ' + (i + 1));
-    const isMod = row.querySelector('.btn-mod-toggle').classList.contains('active');
-    const color = isMod ? MOD_COLOR : (row.querySelector('.color-dot').dataset.color || SPEAKER_PAL[i % SPEAKER_PAL.length]);
-    participants.push({ name, color, secs: 0, role: isMod ? 'moderator' : 'speaker' });
-  });
-  if (includePublic) participants.push({ name: 'Audience', color: PUB_COLOR, secs: 0, role: 'public' });
+  const s = saveConfig(true);
 
-  const segRows  = document.getElementById('segs-list').querySelectorAll('.seg-row');
-  const segments = [];
-  segRows.forEach(row => {
-    const inputs = row.querySelectorAll('input');
-    const dur    = parseFloat(inputs[1].value) || 0;
-    if (dur > 0) segments.push({ name: inputs[0].value.trim() || 'Segment', durationSec: Math.round(dur * 60) });
-  });
-
-  const totalMin     = parseFloat(document.getElementById('disc-duration').value) || 45;
-  const maxMin       = parseFloat(document.getElementById('max-speak').value) || 0;
-  const totalSec     = Math.round(totalMin * 60);
-  const segSum       = segments.reduce((a, s) => a + s.durationSec, 0);
-
-  sess.name          = document.getElementById('disc-name').value.trim() || 'Session';
-  sess.notes         = document.getElementById('disc-notes').value.trim();
-  sess.participants  = participants;
-  sess.segments      = segments;
-  sess.totalSec      = totalSec;
-  sess.discussionSec = Math.max(60, totalSec - segSum);
-  sess.maxSpeakSec   = maxMin > 0 ? Math.round(maxMin * 60) : 0;
+  sess.name          = s.name;
+  sess.notes         = s.notes;
+  sess.participants  = s.participants.map(p => ({ ...p, secs: 0 }));
+  sess.segments      = s.segments;
+  sess.totalSec      = s.totalSec;
+  sess.maxSpeakSec   = s.maxSpeakSec;
   sess.phaseIdx      = 0;
   sess.activeSpeaker = -1;
   sess.isPaused      = false;
@@ -923,25 +973,37 @@ function setNobody() {
 }
 
 function updateNobodyBtn() {
-  const btn    = document.getElementById('nobody-btn');
-  const nobody = sess.activeSpeaker < 0;
-  btn.className = 'nobody-btn ' + (nobody ? 'recording' : 'idle');
+  const btn = document.getElementById('nobody-btn');
+  btn.style.display = curPhase().type === 'break' ? 'none' : '';
+  btn.className = 'nobody-btn ' + (sess.activeSpeaker < 0 ? 'recording' : 'idle');
 }
 
 // ── Phase management ──────────────────────────────────────────────────────
+function phases() {
+  return sess.segments.length
+    ? sess.segments
+    : [{ name: 'Discussion', type: 'talk', durationSec: sess.totalSec }];
+}
+function curPhase() { return phases()[sess.phaseIdx]; }
+function phaseLabel(p) { return (p.type === 'break' ? '☕ ' : '') + p.name; }
+
 function updatePhaseUI() {
-  const label = sess.phaseIdx === 0 ? 'Discussion' : sess.segments[sess.phaseIdx - 1].name;
-  document.getElementById('phase-lbl').textContent = label;
-  const hasNext = sess.phaseIdx < sess.segments.length;
+  const list = phases();
+  document.getElementById('phase-lbl').textContent =
+    (list.length > 1 ? (sess.phaseIdx + 1) + '/' + list.length + ' · ' : '') + phaseLabel(curPhase());
+  document.getElementById('spk-area').classList.toggle('on-break', curPhase().type === 'break');
+  const hasNext = sess.phaseIdx < list.length - 1;
   const nextBtn = document.getElementById('next-seg-btn');
   nextBtn.style.display = hasNext ? '' : 'none';
-  if (hasNext) nextBtn.textContent = 'Next: ' + sess.segments[sess.phaseIdx].name + ' →';
+  if (hasNext) nextBtn.textContent = 'Next: ' + phaseLabel(list[sess.phaseIdx + 1]) + ' →';
+  updateNobodyBtn();
 }
 
 function nextPhase() {
-  if (sess.phaseIdx >= sess.segments.length) return;
+  if (sess.phaseIdx >= phases().length - 1) return;
   sess.phaseIdx++;
   sess.phaseStart = performance.now();
+  if (curPhase().type === 'break') setNobody();
   updatePhaseUI();
 }
 
@@ -950,10 +1012,8 @@ function sessTick() {
   const now          = performance.now();
   const phaseElapsed = (now - sess.phaseStart)   / 1000;
   const totalElapsed = (now - sess.sessionStart) / 1000;
-  const phaseDur     = sess.phaseIdx === 0
-    ? sess.discussionSec
-    : sess.segments[sess.phaseIdx - 1].durationSec;
-  const phaseRem      = phaseDur - phaseElapsed;
+  const phaseDur     = curPhase().durationSec;
+  const phaseRem     = phaseDur - phaseElapsed;
   const sessionRemain = sess.totalSec - totalElapsed;
 
   const d = new Date();
@@ -1033,23 +1093,18 @@ function endDiscussion() {
 function saveSession() {
   const btn = document.getElementById('btn-save');
   if (btn) { btn.disabled = true; }
+  let entry = lsLoad().find(e => e.id === sess.configId);
+  if (!entry) { saveConfig(true); entry = lsLoad().find(e => e.id === sess.configId); }
   _lib = lsLoad();
-  const id = sess.configId || String(Date.now());
-  const entry = {
-    id, name: sess.name, savedAt: new Date().toISOString(),
-    totalMin: sess.totalSec / 60,
-    config: {
-      participants: sess.participants.map(p => ({ name: p.name, color: p.color, role: p.role })),
-      segments:     sess.segments.map(s => ({ name: s.name, durationMin: s.durationSec / 60 })),
-      notes: sess.notes, maxSpeakMin: sess.maxSpeakSec / 60,
-    },
+  const idx = _lib.findIndex(e => e.id === sess.configId);
+  _lib[idx] = {
+    ...entry,
+    savedAt: new Date().toISOString(),
     results: {
       elapsedSec: Math.round(sess.elapsedSec),
       speakers:   sess.participants.map(p => ({ name: p.name, color: p.color, role: p.role, secs: Math.round(p.secs) })),
     },
   };
-  const idx = _lib.findIndex(e => e.id === id);
-  if (idx >= 0) _lib[idx] = entry; else _lib.unshift(entry);
   lsSave(_lib);
   if (btn) { const t = btn.textContent; btn.textContent = '✓ Saved'; setTimeout(() => { btn.textContent = t; btn.disabled = false; }, 1400); }
 }
