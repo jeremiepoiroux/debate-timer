@@ -5,6 +5,9 @@ Track speaking time per participant in live discussions. Manage multiple session
 ## Features
 
 - **Session management** — create, **Save**, reopen and delete named sessions from a home screen of cards (same pattern as Slide Timer); starting a session also saves it
+- **Export / Import** — download any session (config and results) as a JSON file from the editor (**↓ Export**) or from its card (**↓**), and bring it back with **↑ Import** on the home screen; share sessions between devices by transferring the file
+- **Schedule tracking** — with segments, a live line shows whether you are ahead of or behind the planned schedule, and the segment countdown turns red (pulsing when well over) once a segment runs over
+- **Run again / Edit session** — from the summary, restart the same session in one tap or go back to its setup
 - **Speaking time tracker** — tap a participant card to start/stop tracking their speaking time
 - **Balance warnings** — visual indicators when a speaker has talked too much (⬆ A lot) or too little (⬇ Little) relative to the group average
 - **Max speaking time** — optional per-session cap; shows a red ⏱ Max badge when a speaker exceeds it
@@ -33,6 +36,18 @@ Track speaking time per participant in live discussions. Manage multiple session
 ```
 
 Each section becomes a slide in the teleprompter. Navigate with ← Prev / Next →.
+
+## Time input format
+
+Durations (total, segments, max speaking time) accept three formats:
+
+| Input | Means |
+|-------|-------|
+| `3` | 3 minutes |
+| `3.22` | 3 min 22 sec |
+| `3:22` | 3 min 22 sec |
+
+The decimal format (`.`) is handy on mobile keyboards that show `.` instead of `:`.
 
 ## Deployment
 
@@ -69,6 +84,19 @@ Upload `index.html`, `manifest.json`, `sw.js`, and `icon.svg` to any host that s
 ## Data & privacy
 
 All data stays on your device — nothing is sent to any server. Sessions are stored in the browser's `localStorage` under the key `debate-timer-v1`.
+
+To transfer a session to another device: use **Export** on the source device, then **Import** on the destination.
+
+## Changelog
+
+### v2.0 — December 2026
+- Complete redesign on the Slide Timer / Elide / Rescribe visual language (light/dark, teal accent)
+- Home screen with session cards; save, reopen and delete named sessions
+- Export / Import JSON
+- Segments: ordered sequence (total = sum), reorderable, talk segments or breaks; schedule and overrun alerts
+- Time input as `3`, `3.22` or `3:22`
+- Run again / Edit session from the summary
+- Fix: service worker and manifest now work from a sub-path such as `/debate-timer/`
 
 ## License
 

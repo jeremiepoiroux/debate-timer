@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'debate-timer-v2';
+const CACHE = 'debate-timer-v3';
 const SHELL = ['./', './index.html', './icon.svg', './manifest.json'];
 
 self.addEventListener('install', e => {
